@@ -29,7 +29,7 @@
 <body>
 
 <h1>SleepGuardian — Privacy Policy</h1>
-<p class="updated">Last updated: November 2026</p>
+<p class="updated">Last updated: December 2026</p>
 
 <p>
 SleepGuardian is a two-part app (a Wear OS watch app and a companion phone
@@ -40,7 +40,7 @@ anything) ever leaves your devices.
 
 <h2>The short version</h2>
 <ul>
-  <li>Your heart rate, movement data, sleep schedule and TV details stay <strong>on your own watch and phone</strong>. There is no user account, no cloud database, and no server operated by us that stores your personal information.</li>
+  <li>Your heart rate, movement data, sleep history, sleep schedule and TV details stay <strong>on your own watch and phone</strong>. There is no user account, no cloud database, and no server operated by us that stores your personal information.</li>
   <li>The app contains <strong>no ads</strong> and <strong>no advertising or analytics SDKs</strong>.</li>
   <li>Your data is never sold or shared with advertisers.</li>
   <li>A small amount of <strong>technical diagnostic data</strong> (never your heart-rate readings) is sent to a developer debugging tool — details below.</li>
@@ -55,12 +55,13 @@ anything) ever leaves your devices.
   <tr><td>Wrist-contact (off-body) sensor</td><td>Know whether the watch is being worn</td><td>Watch only, in memory during monitoring — not saved</td></tr>
   <tr><td>Your configured resting heart rate / sleep schedule</td><td>Personalize sleep detection and monitoring hours</td><td>Watch, local settings storage</td></tr>
   <tr><td>TV connection details (IP address, device name, pairing token)</td><td>Let the phone app turn your TV off</td><td>Phone, local settings storage</td></tr>
+  <tr><td>Sleep history from Health Connect (when you fell asleep and woke up over the last 14 days, as saved by your own health apps, such as Garmin Connect). Only if you turn on the timer's "Smart time" and allow access</td><td>Work out when you usually fall asleep, to choose the time at which the TV turns off. Not used for anything else</td><td>Phone only. The sleep records themselves are read and not saved; only the resulting usual time and the number of nights are kept, and they are left out of Android's cloud backup. They are deleted when you turn Smart time off or remove the access</td></tr>
 </table>
 <p>
 The watch and phone talk to each other over Bluetooth through Google Play
 services' Wearable Data Layer. These messages only carry the "sleep detected"
-trigger, setup and connection checks, and the TV result — no heart-rate or
-movement data.
+trigger, setup and connection checks, the TV-off timer's mode and time, and the TV
+result — no heart-rate or movement data and no sleep records.
 </p>
 
 <h2>Technical diagnostic logs</h2>
@@ -83,7 +84,8 @@ workflow-automation service used here purely as a developer debugging log.
 </ul>
 <p>
 These events <strong>never include</strong> your actual heart rate readings, your
-name, your Google account, your location, or any advertising identifier, and
+sleep history or anything worked out from it (while Smart time is on, the timer's
+TV-off runs send no events at all), your name, your Google account, your location, or any advertising identifier, and
 they are not linked to an account. As with any network request, the sending
 device's IP address is visible to that service, the same as it would be to any
 website you visit. The events are read only by the app's developer and are not
@@ -93,21 +95,22 @@ shared with anyone else.
 <h2>Permissions the app requests, and why</h2>
 <table>
   <tr><th>Permission</th><th>Why</th></tr>
-  <tr><td>Heart rate and body sensors, including in the background (watch). Called "Body sensors" up to Android 15, and <code>READ_HEART_RATE</code> / <code>READ_HEALTH_DATA_IN_BACKGROUND</code> on Android 16 and later</td><td>Read your heart rate from the watch while monitoring, including while the screen is off. The app does not use Health Connect and does not read or write other apps' health data</td></tr>
-  <tr><td>Foreground service (watch: health type; phone: connected device)</td><td>Keep sleep monitoring running, with a visible notification, while you sleep; on the phone, briefly connect to your TV when the watch reports you fell asleep</td></tr>
-  <tr><td>Keep the processor awake (watch)</td><td>Keep monitoring running overnight with the screen off</td></tr>
-  <tr><td>Start at boot (watch)</td><td>Restore your daily monitoring schedule after the watch restarts</td></tr>
-  <tr><td>Notifications</td><td>Show the "monitoring active" status and TV-connection results</td></tr>
-  <tr><td>Exact alarms (watch)</td><td>Reliably start monitoring at your scheduled bedtime</td></tr>
+  <tr><td>Heart rate and body sensors, including in the background (watch). Called "Body sensors" up to Android 15, and <code>READ_HEART_RATE</code> / <code>READ_HEALTH_DATA_IN_BACKGROUND</code> on Android 16 and later</td><td>Read your heart rate from the watch while monitoring, including while the screen is off. The watch app does not use Health Connect</td></tr>
+  <tr><td>Sleep, and health data in the background, from Health Connect (phone, Android 14 and later): <code>READ_SLEEP</code> / <code>READ_HEALTH_DATA_IN_BACKGROUND</code></td><td>Optional, asked for only if you choose "Smart time": read when you fell asleep on recent nights, once a day, to set the time at which the TV turns off. The app never writes to Health Connect and never shares this data. You can remove the access in Health Connect at any time</td></tr>
+  <tr><td>Foreground service (watch: health type; phone: connected device)</td><td>Keep sleep monitoring running, with a visible notification, while you sleep; on the phone, briefly connect to your TV when the watch reports you fell asleep, when you tap the TV button on the watch, or when the timer you set is due</td></tr>
+  <tr><td>Keep the processor awake</td><td>Keep monitoring running overnight with the screen off (watch), and finish turning the TV off (phone)</td></tr>
+  <tr><td>Start at boot</td><td>Restore your daily monitoring schedule (watch) and TV-off timer (phone) after a restart</td></tr>
+  <tr><td>Notifications</td><td>Show the "monitoring active" status, TV-connection results, and a reminder 10 minutes before the timer turns the TV off</td></tr>
+  <tr><td>Exact alarms</td><td>Reliably start monitoring at your scheduled bedtime (watch) and turn the TV off at the timer's time (phone)</td></tr>
   <tr><td>Internet and network state</td><td>Talk to your TV on your home network (phone), and send the diagnostic events described above</td></tr>
   <tr><td>Wi-Fi state and multicast (phone)</td><td>Discover your TV on your home Wi-Fi network</td></tr>
-  <tr><td>Ignore battery optimizations (phone)</td><td>Let the phone react to your watch overnight even when the app is closed. You choose whether to allow it</td></tr>
+  <tr><td>Ignore battery optimizations (phone)</td><td>Let the phone react to your watch and run the timer overnight even when the app is closed. You choose whether to allow it</td></tr>
 </table>
 
 <h2 id="data-deletion">Data deletion — how to request it</h2>
 <p>This section applies to the SleepGuardian app (watch app and phone app).</p>
 <ol>
-  <li><strong>Data stored on your own devices</strong> (your heart-rate summary, schedule and TV details): uninstall the app from your watch and phone. This deletes everything immediately; nothing is kept anywhere else. There is no account to delete because none is ever created.</li>
+  <li><strong>Data stored on your own devices</strong> (your heart-rate summary, usual sleep time, schedule and TV details): uninstall the app from your watch and phone. This deletes everything immediately; nothing is kept anywhere else. There is no account to delete because none is ever created.</li>
   <li><strong>Diagnostic events</strong> already received by the developer's debugging tool (see "Technical diagnostic logs" above): they are not tied to your name or an account. To have them deleted, email the address in the "Questions?" box at the bottom of this page with the subject "SleepGuardian data deletion", your device model and the approximate date(s) you used the app. We will do our best to find the matching events and delete them.</li>
 </ol>
 <p>
